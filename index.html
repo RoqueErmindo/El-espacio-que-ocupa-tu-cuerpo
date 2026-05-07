@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El espacio que ocupa tu cuerpo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f5f0e8;
+      --ink: #1a1612;
+      --ink-soft: #3d3530;
+      --accent: #8b6f4e;
+      --faint: #c9bfb0;
+    }
+
+    html { font-size: 18px; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'EB Garamond', Georgia, serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    .video-superior {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: cover;
+      display: block;
+      filter: sepia(0.2) saturate(0.8);
+      opacity: 0;
+      animation: fadeIn 1.8s ease 0.2s forwards;
+    }
+
+    main {
+      max-width: 520px;
+      width: 100%;
+      padding: 4rem 2rem 6rem;
+    }
+
+    .folio {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      color: var(--faint);
+      text-transform: uppercase;
+      text-align: right;
+      margin-bottom: 3.5rem;
+      opacity: 0;
+      animation: fadeIn 1.2s ease 0.8s forwards;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 1.05rem;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 2.8rem;
+      opacity: 0;
+      animation: fadeIn 1.2s ease 1s forwards;
+    }
+
+    .stanza {
+      margin-bottom: 2.2rem;
+      opacity: 0;
+    }
+
+    .stanza:nth-child(1) { animation: slideUp 1s ease 1.2s forwards; }
+    .stanza:nth-child(2) { animation: slideUp 1s ease 1.4s forwards; }
+    .stanza:nth-child(3) { animation: slideUp 1s ease 1.6s forwards; }
+    .stanza:nth-child(4) { animation: slideUp 1s ease 1.8s forwards; }
+    .stanza:nth-child(5) { animation: slideUp 1s ease 2.0s forwards; }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--ink-soft);
+      font-weight: 400;
+    }
+
+    p.pregunta {
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    p.exclamacion {
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    .divider {
+      width: 40px;
+      height: 0.5px;
+      background: var(--faint);
+      margin: 2.8rem 0;
+      opacity: 0;
+      animation: fadeIn 1s ease 2.2s forwards;
+    }
+
+    .tachado {
+      opacity: 0;
+      animation: fadeIn 1.2s ease 2.4s forwards;
+    }
+
+    .tachado p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      color: var(--faint);
+      text-decoration: line-through;
+      text-decoration-color: var(--faint);
+      font-style: italic;
+    }
+
+    .tachado .label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--faint);
+      text-transform: uppercase;
+      text-decoration: line-through;
+      text-decoration-color: var(--faint);
+      display: inline-block;
+      margin-bottom: 0.4rem;
+    }
+
+    footer {
+      margin-bottom: 3rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--faint);
+      text-align: center;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeIn 1.2s ease 2.6s forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      html { font-size: 16px; }
+      main { padding: 3rem 1.5rem 5rem; }
+      .video-superior { max-height: 50vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <video class="video-superior" autoplay muted loop playsinline>
+    <source src="tu-video.mp4" type="video/mp4">
+  </video>
+
+  <main>
+    <div class="folio">I</div>
+
+    <h1>El espacio que ocupa tu cuerpo</h1>
+
+    <div class="stanza">
+      <p>Ambos absolutamente reales — pero más tu cuerpo.<br>
+      Ambos relativamente medibles — pero más el espacio.</p>
+    </div>
+
+    <div class="stanza">
+      <p class="pregunta">¿Qué de tu cuerpo me representa?<br>
+      ¿Cuando te mueves te llevas el espacio de tu cuerpo?</p>
+    </div>
+
+    <div class="stanza">
+      <p class="exclamacion">¡Es igualmente bello ver cuando te alejas o te acercas!</p>
+    </div>
+
+    <div class="stanza">
+      <p class="pregunta">¿Qué metáfora existencial me estás inventando?</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="tachado">
+      <span class="label">Metáforas existenciales</span>
+      <p>Telar de voces &nbsp;·&nbsp; Jardín de las palabras &nbsp;·&nbsp; Danza de las luces</p>
+    </div>
+
+  </main>
+
+  <footer>
+    — editar este archivo para actualizar el texto —
+  </footer>
+
+</body>
+</html>
